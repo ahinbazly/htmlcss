@@ -51,7 +51,8 @@
   --shadow-card: 0 20px 50px -26px rgba(0, 0, 0, 0.72);
   --ease: 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
   --reveal-distance: 100px;
-  --ease-reveal: 800ms cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-reveal-fade: 1100ms cubic-bezier(0.25, 0.1, 0.25, 1);
+  --ease-reveal-move: 1400ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 *, *::before, *::after {
@@ -2390,8 +2391,8 @@ html[data-motion="ready"] .reveal.is-visible {
   opacity: 1;
   transform: none;
   transition:
-    opacity var(--ease-reveal) var(--reveal-delay, 0ms),
-    transform var(--ease-reveal) var(--reveal-delay, 0ms);
+    opacity var(--ease-reveal-fade) var(--reveal-delay, 0ms),
+    transform var(--ease-reveal-move) var(--reveal-delay, 0ms);
 }
 
 @media (prefers-reduced-motion: reduce) {
