@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// SubX Player — Lightweight Zero-Dependency Static Subpage Generator
+// SubX Player — Lightweight Zero-Dependency Static Subpage Generator (v2)
 // Outputs clean static index.html files directly into GitHub Pages directory routes.
 
 import fs from 'node:fs';
@@ -10,7 +10,7 @@ const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..')
 const SITE_URL = 'https://www.subx.app';
 const APP_STORE = 'https://apps.apple.com/us/app/subx-player-dual-subtitles/id6747609766';
 const PLAY_STORE = 'https://play.google.com/store/apps/details?id=com.androyal.subxplayer';
-const BUILD_DATE = '2026-12-01';
+const BUILD_DATE = '2026-12-02';
 
 function readInlineSvg(relPath, ariaLabel) {
   const full = path.join(ROOT, relPath);
@@ -81,12 +81,101 @@ function renderJsonLd(page) {
   return JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }, null, 2);
 }
 
+function renderPricingMain(page) {
+  const [col0, col1, col2] = page.compareColumns;
+  const rowsHtml = page.compareRows
+    .map(
+      ([label, v1, v2]) => `
+              <tr>
+                <td><strong>${esc(label)}</strong></td>
+                <td class="${v1 === '—' ? 'cell-no' : 'cell-yes'}">${esc(v1)}</td>
+                <td class="${v2 === 'Included' || v2.includes('130+') || v2.includes('Language-specific') || v2.includes('Double-tap') ? 'cell-plus' : ''}">${esc(v2)}</td>
+              </tr>`
+    )
+    .join('');
+
+  return `
+      <section class="section" aria-labelledby="offer-heading">
+        <div class="wrap">
+          <div class="section-head section-head--center">
+            <p class="eyebrow">Simple, Honest Pricing</p>
+            <h2 id="offer-heading">Choose Free Forever or unlock SubX+ once</h2>
+          </div>
+
+          <div class="offer-grid reveal-stagger">
+            <article class="offer-card reveal">
+              <div class="offer-card-head">
+                <h3>Free Forever</h3>
+                <span class="pill pill-free">100% Ad-Free</span>
+              </div>
+              <p class="offer-tagline">No ads. No account. Everything you need to watch and start learning.</p>
+              <ul class="offer-list">
+                <li>All-format libmpv playback, local libraries &amp; online URL / M3U8 streams</li>
+                <li>Stacked dual text subtitles + Blu-ray PGS &amp; DVD/DVB display</li>
+                <li>60+ offline translation languages on-device (incl. Hindi-to-Hinglish)</li>
+                <li>Free on-device AI models: Whisper Base, Moonshine Tiny (EN) &amp; Arabic Conformer</li>
+                <li>Tap-to-seek subtitle lines, Reading Mode &amp; SubX Clips (burned-in text)</li>
+                <li>10-band per-video EQ, Chromecast with dual subtitles &amp; Android PiP</li>
+              </ul>
+              <div class="offer-actions">
+                <a href="#download" class="btn btn-primary">Download Free</a>
+              </div>
+            </article>
+
+            <article class="offer-card offer-card--plus reveal">
+              <div class="offer-card-head">
+                <h3>SubX+</h3>
+                <span class="pill pill-plus">One-Time Lifetime</span>
+              </div>
+              <p class="offer-tagline">Unlock language-specific AI models and full active-study tools in one purchase.</p>
+              <ul class="offer-list">
+                <li>Everything in Free Forever—still 100% ad-free</li>
+                <li>Language-specific on-device AI models (KO, JA, ES, EN, DE, FR, RU, TR, ZH, YUE, EU, HI)</li>
+                <li>130+ online translation languages &amp; One-Click Generate + Translate</li>
+                <li>Subtitle A–B Repeat, auto-pause shadowing, auto-repeat &amp; bilingual audio</li>
+                <li>AnkiDroid export with audio (Android) &amp; Share Sheet text + audio (iOS)</li>
+                <li>Timing &amp; wording edits, clip subtitle styling &amp; SRT / VTT / TXT / PDF export</li>
+              </ul>
+              <div class="offer-actions">
+                <a href="${APP_STORE}" target="_blank" rel="noopener noreferrer" class="btn btn-plus">App Store</a>
+                <a href="${PLAY_STORE}" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">Google Play</a>
+              </div>
+            </article>
+          </div>
+
+          <p class="offer-footnote">${esc(page.compareSub)}</p>
+
+          <details class="compare-disclosure" open>
+            <summary>Compare every feature</summary>
+            <div class="table-scroll">
+              <table class="compare-table">
+                <thead>
+                  <tr>
+                    <th scope="col">${esc(col0)}</th>
+                    <th scope="col" class="col-free-head">${esc(col1)}</th>
+                    <th scope="col" class="col-plus-head">${esc(col2)}</th>
+                  </tr>
+                </thead>
+                <tbody>${rowsHtml}
+                </tbody>
+              </table>
+            </div>
+          </details>
+          ${renderParity(page.parityNote)}
+        </div>
+      </section>`;
+}
+
 function renderMainContent(page) {
+  if (page.kind === 'pricing') {
+    return renderPricingMain(page);
+  }
+
   if (page.cards) {
     const cardsHtml = page.cards
       .map(
         (c) => `
-          <article class="feature-card">
+          <article class="feature-card reveal">
             ${
               c.badge
                 ? `<div class="feature-card-head"><h3>${esc(c.title)}</h3><span class="pill pill-plus">${esc(c.badge)}</span></div>`
@@ -104,7 +193,7 @@ function renderMainContent(page) {
             <h2 id="main-grid-heading">${esc(page.highlightsHeading)}</h2>
             <p class="section-sub">${esc(page.highlightsSub)}</p>
           </div>
-          <div class="feature-grid">${cardsHtml}
+          <div class="feature-grid reveal-stagger">${cardsHtml}
           </div>
           ${renderParity(page.parityNote)}
         </div>
@@ -153,7 +242,7 @@ function renderMainContent(page) {
     const stepsHtml = page.steps
       .map(
         (s) => `
-          <li class="guide-step-card">
+          <li class="guide-step-card reveal">
             <span class="guide-step-num">${esc(s.num)}</span>
             <h3>${esc(s.title)}</h3>
             <p>${esc(s.body)}</p>
@@ -168,7 +257,7 @@ function renderMainContent(page) {
             <h2 id="guide-steps-heading">${esc(page.guideHeading)}</h2>
             <p class="section-sub">${esc(page.guideSub)}</p>
           </div>
-          <ol class="guide-steps">${stepsHtml}
+          <ol class="guide-steps reveal-stagger">${stepsHtml}
           </ol>
           ${renderParity(page.parityNote)}
         </div>
@@ -220,8 +309,27 @@ function renderRelated(page) {
       </section>`;
 }
 
+function renderHeroVisual(visual) {
+  if (!visual) return '';
+  return `
+        <div class="hero-media">
+          <div class="${escAttr(visual.frame)}">
+            <picture>
+              <source srcset="/assets/images/${escAttr(visual.base)}.avif" type="image/avif">
+              <source srcset="/assets/images/${escAttr(visual.base)}.webp" type="image/webp">
+              <img src="/assets/images/${escAttr(visual.base)}.webp" alt="${escAttr(visual.alt)}" width="${visual.width}" height="${visual.height}" fetchpriority="high">
+            </picture>
+          </div>
+        </div>`;
+}
+
 function renderPage(page) {
   const canonical = `${SITE_URL}/${page.route}/`;
+  const isProductCurrent = page.kind === 'feature' ? ' aria-current="page"' : '';
+  const isPricingCurrent = page.kind === 'pricing' ? ' aria-current="page"' : '';
+  const isGuidesCurrent = page.kind === 'guide' ? ' aria-current="page"' : '';
+  const heroGridClass = page.heroVisual ? 'subpage-hero-grid subpage-hero-grid--visual' : 'subpage-hero-grid';
+
   const faqsHtml = page.faqs
     .map(
       (f) => `
@@ -276,11 +384,9 @@ ${renderJsonLd(page)}
           <span class="nav-wordmark-text">SubX <span>Player</span></span>
         </a>
         <ul class="nav-links">
-          <li><a href="/features/dual-subtitle-player/">Dual Subtitles</a></li>
-          <li><a href="/features/ai-subtitle-generator/">Offline AI</a></li>
-          <li><a href="/guides/anki-sentence-mining-mobile/">Anki Guide</a></li>
-          <li><a href="/pricing/">Pricing</a></li>
-          <li><a href="/#faq">FAQ</a></li>
+          <li><a href="/#features"${isProductCurrent}>Product</a></li>
+          <li><a href="/pricing/"${isPricingCurrent}>Pricing</a></li>
+          <li><a href="/guides/anki-sentence-mining-mobile/"${isGuidesCurrent}>Guides</a></li>
         </ul>
         <div class="nav-end">
           <a href="#download" class="btn btn-primary btn-sm">Download Free</a>
@@ -293,11 +399,10 @@ ${renderJsonLd(page)}
     <div id="mobile-nav" class="nav-drawer" hidden>
       <ul>
         <li><a href="/">Home</a></li>
-        <li><a href="/features/dual-subtitle-player/">Dual Subtitles</a></li>
-        <li><a href="/features/ai-subtitle-generator/">Offline AI Subtitles</a></li>
-        <li><a href="/guides/anki-sentence-mining-mobile/">Anki Mining Guide</a></li>
-        <li><a href="/guides/shadowing-practice/">Shadowing Guide</a></li>
-        <li><a href="/pricing/">Pricing</a></li>
+        <li><a href="/#features"${isProductCurrent}>Product</a></li>
+        <li><a href="/pricing/"${isPricingCurrent}>Pricing</a></li>
+        <li><a href="/guides/anki-sentence-mining-mobile/"${page.route === 'guides/anki-sentence-mining-mobile' ? ' aria-current="page"' : ''}>Anki Mining Guide</a></li>
+        <li><a href="/guides/shadowing-practice/"${page.route === 'guides/shadowing-practice' ? ' aria-current="page"' : ''}>Shadowing Guide</a></li>
         <li><a href="#download">Download Free</a></li>
       </ul>
     </div>
@@ -312,60 +417,67 @@ ${renderJsonLd(page)}
           <span aria-current="page">${esc(page.breadcrumbName)}</span>
         </nav>
 
-        <p class="hero-eyebrow">${esc(page.eyebrow)}</p>
-        <h1 id="page-heading">${esc(page.h1)}</h1>
+        <div class="${heroGridClass}">
+          <div>
+            <p class="hero-eyebrow"><span class="hero-eyebrow-dot" aria-hidden="true"></span>${esc(page.eyebrow)}</p>
+            <h1 id="page-heading">${esc(page.h1)}</h1>
 
-        <div class="answer-card">
-          <span class="answer-card-label">Quick Answer</span>
-          <p>${esc(page.answerFirst)}</p>
-        </div>
+            <div class="answer-quote">
+              <p>${esc(page.answerFirst)}</p>
+            </div>
 
-        <div class="hero-actions" id="download">
-          <div class="store-badges">
-            <a class="store-badge" href="${APP_STORE}" target="_blank" rel="noopener noreferrer" aria-label="Download SubX Player on the Apple App Store">
-              <img src="/assets/badges/appstore_badge.png" alt="Download on the App Store" width="132" height="44">
-            </a>
-            <a class="store-badge" href="${PLAY_STORE}" target="_blank" rel="noopener noreferrer" aria-label="Get SubX Player on Google Play">
-              <img src="/assets/badges/google-play-badge.png" alt="Get it on Google Play" width="148" height="44">
-            </a>
-          </div>
+            <div class="hero-actions" id="download">
+              <div class="store-badges">
+                <a class="store-badge" href="${APP_STORE}" target="_blank" rel="noopener noreferrer" aria-label="Download SubX Player on the Apple App Store">
+                  <img src="/assets/badges/appstore_badge.png" alt="Download on the App Store" width="132" height="44">
+                </a>
+                <a class="store-badge" href="${PLAY_STORE}" target="_blank" rel="noopener noreferrer" aria-label="Get SubX Player on Google Play">
+                  <img src="/assets/badges/google-play-badge.png" alt="Get it on Google Play" width="148" height="44">
+                </a>
+              </div>
 
-          <div class="qr-wrap">
-            <button type="button" class="btn btn-ghost btn-sm" id="qr-toggle" aria-expanded="false" aria-controls="qr-popover">
-              Get on your phone (QR)
-            </button>
-            <div id="qr-popover" class="qr-popover" role="dialog" aria-label="Scan QR codes to install SubX Player" hidden>
-              <p class="qr-popover-title">Scan to install SubX Player</p>
-              <div class="qr-grid">
-                <div class="qr-card">
-                  ${qrIosSvg}
-                  <span>App Store (iOS)</span>
-                </div>
-                <div class="qr-card">
-                  ${qrAndroidSvg}
-                  <span>Google Play</span>
+              <div class="qr-wrap">
+                <button type="button" class="btn btn-ghost btn-sm" id="qr-toggle" aria-expanded="false" aria-controls="qr-popover">
+                  Get on phone (QR)
+                </button>
+                <div id="qr-popover" class="qr-popover" role="dialog" aria-label="Scan QR codes to install SubX Player" hidden>
+                  <p class="qr-popover-title">Scan to install SubX Player</p>
+                  <div class="qr-grid">
+                    <div class="qr-card">
+                      ${qrIosSvg}
+                      <span>App Store (iOS)</span>
+                    </div>
+                    <div class="qr-card">
+                      ${qrAndroidSvg}
+                      <span>Google Play</span>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
+
+            <a href="/#reviews" class="rating-link">
+              <span class="rating-stars" aria-hidden="true">★★★★★</span>
+              <span><strong>4.8</strong> App Store (US · 6 ratings)</span>
+              <span class="rating-sep" aria-hidden="true">·</span>
+              <span><strong>4.4</strong> Google Play (244 reviews)</span>
+            </a>
+
+            <div class="trust-strip" role="list" aria-label="Privacy and free-tier guarantees">
+              <span role="listitem">100% Ad-Free</span>
+              <span role="listitem">On-Device AI</span>
+              <span role="listitem">Zero Cloud Uploads</span>
+              <span role="listitem">No Account</span>
+            </div>
           </div>
-        </div>
-
-        <div class="hero-meta-row">
-          <span class="proof-pill">★ 4.5 on App Store &amp; Google Play</span>
-        </div>
-
-        <div class="trust-strip" role="list" aria-label="Privacy and free-tier guarantees">
-          <span role="listitem">100% Ad-Free</span>
-          <span role="listitem">On-Device AI</span>
-          <span role="listitem">Zero Cloud Uploads</span>
-          <span role="listitem">No Account Required</span>
+          ${renderHeroVisual(page.heroVisual)}
         </div>
       </div>
     </section>
 
     ${renderMainContent(page)}
 
-    <section id="faq" class="section" aria-labelledby="faq-heading">
+    <section id="faq" class="section section-alt" aria-labelledby="faq-heading">
       <div class="wrap">
         <div class="section-head section-head--center">
           <p class="eyebrow">Frequently Asked Questions</p>
@@ -380,9 +492,9 @@ ${renderJsonLd(page)}
 
     <section class="section" aria-labelledby="cta-heading">
       <div class="wrap">
-        <div class="cta-band">
+        <div class="cta-band reveal">
           <h2 id="cta-heading">Watch what you want. Learn from what you watch.</h2>
-          <p>100% ad-free all-format playback, stacked dual subtitles, private on-device AI, and native language-learning tools—on iOS and Android.</p>
+          <p>100% ad-free on iOS and Android. Private on-device AI captions and dual subtitles.</p>
           <div class="store-badges">
             <a class="store-badge" href="${APP_STORE}" target="_blank" rel="noopener noreferrer" aria-label="Download SubX Player on the Apple App Store">
               <img src="/assets/badges/appstore_badge.png" alt="Download on the App Store" width="132" height="44" loading="lazy">
@@ -404,7 +516,7 @@ ${renderJsonLd(page)}
             <img src="/assets/logo.svg" alt="" class="logo-mark" width="30" height="30">
             <span class="nav-wordmark-text">SubX <span>Player</span></span>
           </a>
-          <p style="margin-top:0.65rem;font-size:0.875rem;max-width:34ch;">100% ad-free all-format mobile video player built for language learners and foreign-media viewers.</p>
+          <p class="footer-blurb">100% ad-free all-format mobile video player built for language learners and foreign-media viewers.</p>
         </div>
         <div>
           <p class="footer-col-title">Features</p>
@@ -435,51 +547,12 @@ ${renderJsonLd(page)}
       </div>
       <div class="footer-inner">
         <p>&copy; 2026 SubX Player · Abdulhameed ALHINBAZLY</p>
-        <ul class="footer-links">
-          <li><a href="/">Home</a></li>
-          <li><a href="/privacy/">Privacy</a></li>
-          <li><a href="/terms/">Terms</a></li>
-        </ul>
+        <span class="footer-meta-tag">iOS 15.5+ · Android 10.0+</span>
       </div>
     </div>
   </footer>
 
-  <script>
-    (function () {
-      var navToggle = document.querySelector('.nav-toggle');
-      var navDrawer = document.getElementById('mobile-nav');
-      if (navToggle && navDrawer) {
-        navToggle.addEventListener('click', function () {
-          var expanded = navToggle.getAttribute('aria-expanded') === 'true';
-          navToggle.setAttribute('aria-expanded', String(!expanded));
-          navDrawer.hidden = expanded;
-        });
-      }
-      var qrToggle = document.getElementById('qr-toggle');
-      var qrPopover = document.getElementById('qr-popover');
-      if (qrToggle && qrPopover) {
-        qrToggle.addEventListener('click', function (e) {
-          e.stopPropagation();
-          var open = qrToggle.getAttribute('aria-expanded') === 'true';
-          qrToggle.setAttribute('aria-expanded', String(!open));
-          qrPopover.hidden = open;
-        });
-        document.addEventListener('click', function (e) {
-          if (!qrPopover.hidden && !qrPopover.contains(e.target) && e.target !== qrToggle) {
-            qrToggle.setAttribute('aria-expanded', 'false');
-            qrPopover.hidden = true;
-          }
-        });
-        document.addEventListener('keydown', function (e) {
-          if (e.key === 'Escape' && !qrPopover.hidden) {
-            qrToggle.setAttribute('aria-expanded', 'false');
-            qrPopover.hidden = true;
-            qrToggle.focus();
-          }
-        });
-      }
-    })();
-  </script>
+  <script src="/assets/site.js" defer></script>
 </body>
 </html>
 `;

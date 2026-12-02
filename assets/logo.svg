@@ -22,8 +22,8 @@
 <stop offset="1" stop-color="#2B2F36"/>
 </linearGradient>
 <linearGradient id="paint1_linear_14_127" x1="182.935" y1="137.154" x2="337.101" y2="410.343" gradientUnits="userSpaceOnUse">
-<stop stop-color="#007BFF"/>
-<stop offset="1" stop-color="#00D4FF"/>
+<stop stop-color="#4BA3FF"/>
+<stop offset="1" stop-color="#25ABFF"/>
 </linearGradient>
 </defs>
 </svg>

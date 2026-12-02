@@ -7,7 +7,7 @@ SubX Player is a 100% ad-free mobile video player for iOS and Android built spec
 - Publisher: Abdulhameed ALHINBAZLY
 - Website: https://www.subx.app/
 - Contact: https://www.subx.app/privacy/#contact-us
-- Store Rating: 4.5★ on both Google Play and the Apple App Store
+- Store Ratings: Google Play 4.4★ (244 reviews) · Apple App Store US 4.8★ (6 ratings)
 
 ## Platforms & Requirements
 
