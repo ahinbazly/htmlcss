@@ -1,51 +1,71 @@
 # SubX Player
 
-> A full-featured video player where subtitles and language learning are first-class.
+> A 100% ad-free, all-format mobile video player for iOS and Android built specifically for language learners and foreign-media viewers—combining libmpv playback with an intelligent subtitle layer and native language-learning tools.
 
-SubX Player is a full-featured video player for Android and iOS with first-class subtitles and language-learning tools. Watch movies, anime, local files, and streams normally — use dual subtitles, on-device transcription, and practice tools when you want. Watch normally. Learn whenever you want.
+SubX Player is a 100% ad-free mobile video player for iOS and Android built specifically for language learners and foreign-media viewers. Powered by libmpv for all-format playback (Android device folders, iOS imported library, online network streams, Chromecast, 10-band EQ, and custom controls), its core differentiator is an intelligent subtitle layer—combining stacked dual subtitles, on-device AI transcription (models download once, then run locally), and 60+ free offline or 130+ SubX+ online translation—with native language-learning tools (free tap-to-seek, Reading Mode, and SubX Clips plus SubX+ Subtitle A–B Repeat, auto-pause shadowing, bilingual audio, and AnkiDroid / iOS Share Sheet export) built directly on top.
 
-Publisher: Abdulhameed ALHINBAZLY
-Website: https://www.subx.app/
-Contact: https://www.subx.app/privacy/#contact-us
+- Publisher: Abdulhameed ALHINBAZLY
+- Website: https://www.subx.app/
+- Contact: https://www.subx.app/privacy/#contact-us
+- Store Rating: 4.5★ on both Google Play and the Apple App Store
 
-## Platforms
+## Platforms & Requirements
 
-- Android
-- iOS
+- iOS 15.5+ and iPadOS 15.5+ (imported library or direct file open; Share Sheet text & audio export with SubX+)
+- Android 10.0+ (device folder browsing, Picture-in-Picture, volume-button seek & direct AnkiDroid export with SubX+)
 - App UI available in 30+ languages
 
-## Formats
+## Supported Formats (libmpv LGPL)
 
-MKV, MP4, AVI, MOV, MP3, FLAC, M3U/M3U8 streaming
+- Video & Streams: MKV, MP4, AVI, MOV, WebM, TS, plus online M3U and M3U8 streams (connection required)
+- Audio: MP3, FLAC, AAC, AC3, OGG, WAV
+- Subtitles: Text tracks (SRT, ASS/SSA, VTT, LRC) support translation, line-seek, and Anki export; bitmap tracks (Blu-ray PGS, DVD, DVB) display on screen but cannot be listed as text
 
-## Free (SubX Player)
+## Free Forever (100% Ad-Free, No Account Required)
 
-- Full video and audio playback (local files, folders, playlists, streaming)
-- Dual subtitle display
-- Offline subtitle translation (60+ languages)
-- On-device AI subtitle generation (standard model)
-- Background playback, picture-in-picture, casting, gestures
+- 100% ad-free experience (no banner, interstitial, or video ads)
+- Full all-format video and audio playback (Android device folders, iOS imported library/direct open, playlist reordering, online URL/M3U8 streaming)
+- Stacked dual text subtitles + Blu-ray PGS and DVD/DVB bitmap playback
+- Free on-device AI speech models (download once, run locally for missing subtitles): Whisper Base, Moonshine Tiny (English), and Arabic Conformer
+- Free offline subtitle translation (60+ languages on-device, including Hindi-to-Hinglish transliteration)
+- Free tap-to-seek on text subtitle lines (with free preview of previous, next, and repeat)
+- Free SubX Clips with burned-in text
+- Reading Mode (distraction-free full-screen dual-subtitle view with audio-only playback)
+- 10-band audio equalizer with presets and per-video saved EQ profiles
+- Background playback, Android Picture-in-Picture, Chromecast with dual subtitles, Fit/Fill/Stretch/16:9/1:1 aspect ratios, custom accent colors, and gestures
 
-## SubX+ (premium; pricing varies by platform and region)
+## SubX+ (One-Time Lifetime Purchase; Pricing Varies by Platform & Region)
 
-- High-accuracy AI subtitle models (English, Korean, Japanese, Spanish, French, German, Arabic)
-- Subtitle translation into 130+ languages
-- Seek by subtitle, auto-pause, auto-repeat
-- Sentence mining and subtitle export (SRT, VTT, TXT, PDF)
-- Anki export on Android; share subtitle text and audio on iOS
-- Ad-free experience
+- Language-specific on-device AI speech models (download once, run locally): Moonshine (Korean, Japanese, Spanish), Canary 180M Flash (English, German, French), GigaAM (Russian), Turkish Conformer, SenseVoice (Chinese, Japanese, Korean, Cantonese), Parakeet (European languages), and Indic Conformer (Hindi)
+- One-Click Generate & Translate (transcription on-device, 130+ language translation step online)
+- Online subtitle translation into 130+ languages (subtitle text sent to translation service; video files are never uploaded)
+- Double-tap seek, Android volume-button seek, Subtitle A–B Repeat, auto-pause, and auto-repeat
+- Bilingual audio listening (original line followed by spoken translation)
+- SubX Clip subtitle styling
+- Subtitle timing and wording edits, plus export (SRT, VTT, TXT, PDF)
+- Flashcard export: direct AnkiDroid export with audio clips on Android; Share Sheet subtitle text and audio on iOS
 
-## Technology
+## Privacy, AI & YouTube Practice
 
-- On-device transcription: OpenAI Whisper and Moonshine via sherpa-onnx
-- Supported workflows run on your device; your video is not uploaded to generate subtitles
+- On-device speech recognition via sherpa-onnx: models download once, then run locally for missing subtitles; video files are never uploaded
+- Free 60+ language translation runs offline on-device; SubX+ 130+ language translation sends subtitle text online while video files stay on your device
+- YouTube Practice is a separate online tab with curated videos by level plus pasted YouTube links played from YouTube (not offline and not part of Anki export)
 
-## Download
+## Official Download Links
 
-- Google Play: https://play.google.com/store/apps/details?id=com.androyal.subxplayer
-- App Store: https://apps.apple.com/us/app/subx-player-dual-subtitles/id6747609766
+- Google Play (Android): https://play.google.com/store/apps/details?id=com.androyal.subxplayer
+- App Store (iOS & iPadOS): https://apps.apple.com/us/app/subx-player-dual-subtitles/id6747609766
 
-## Legal
+## Live Pages
 
-- Privacy: https://www.subx.app/privacy/
-- Terms: https://www.subx.app/terms/
+- Homepage: https://www.subx.app/
+- AI Subtitle Generator (On-Device): https://www.subx.app/features/ai-subtitle-generator/
+- Dual Subtitle Video Player: https://www.subx.app/features/dual-subtitle-player/
+- Online Video Player from URL & M3U8 with Subtitles: https://www.subx.app/features/url-video-player-subtitles/
+- Language Reactor Mobile Alternative (iOS & Android): https://www.subx.app/compare/language-reactor-mobile-alternative/
+- Ad-Free MX Player Alternative for Foreign Media: https://www.subx.app/compare/mx-player-alternative/
+- Pricing (100% Ad-Free Forever vs. SubX+): https://www.subx.app/pricing/
+- Guide — Mobile Anki Sentence Mining (Android & iOS): https://www.subx.app/guides/anki-sentence-mining-mobile/
+- Guide — Shadowing Practice on Mobile: https://www.subx.app/guides/shadowing-practice/
+- Privacy Policy: https://www.subx.app/privacy/
+- Terms of Service: https://www.subx.app/terms/

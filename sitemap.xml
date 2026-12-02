@@ -2,7 +2,39 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://www.subx.app/</loc>
-    <lastmod>2026-08-20</lastmod>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+  <url>
+    <loc>https://www.subx.app/features/ai-subtitle-generator/</loc>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+  <url>
+    <loc>https://www.subx.app/features/dual-subtitle-player/</loc>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+  <url>
+    <loc>https://www.subx.app/features/url-video-player-subtitles/</loc>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+  <url>
+    <loc>https://www.subx.app/compare/language-reactor-mobile-alternative/</loc>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+  <url>
+    <loc>https://www.subx.app/compare/mx-player-alternative/</loc>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+  <url>
+    <loc>https://www.subx.app/pricing/</loc>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+  <url>
+    <loc>https://www.subx.app/guides/anki-sentence-mining-mobile/</loc>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+  <url>
+    <loc>https://www.subx.app/guides/shadowing-practice/</loc>
+    <lastmod>2026-12-01</lastmod>
   </url>
   <url>
     <loc>https://www.subx.app/privacy/</loc>
@@ -10,10 +42,6 @@
   </url>
   <url>
     <loc>https://www.subx.app/terms/</loc>
-    <lastmod>2026-08-20</lastmod>
-  </url>
-  <url>
-    <loc>https://www.subx.app/llms.txt</loc>
     <lastmod>2026-08-20</lastmod>
   </url>
 </urlset>
