@@ -11,6 +11,7 @@ const SITE_URL = 'https://www.subx.app';
 const APP_STORE = 'https://apps.apple.com/us/app/subx-player-dual-subtitles/id6747609766';
 const PLAY_STORE = 'https://play.google.com/store/apps/details?id=com.androyal.subxplayer';
 const BUILD_DATE = '2026-12-02';
+const ASSET_VER = '20261202';
 
 function readInlineSvg(relPath, ariaLabel) {
   const full = path.join(ROOT, relPath);
@@ -348,8 +349,8 @@ function renderPage(page) {
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>${esc(page.title)}</title>
   <meta name="description" content="${escAttr(page.description)}">
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <link rel="apple-touch-icon" sizes="180x180" href="/favicon.svg">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=${ASSET_VER}">
+  <link rel="apple-touch-icon" sizes="180x180" href="/favicon.svg?v=${ASSET_VER}">
   <link rel="canonical" href="${canonical}">
   <meta name="theme-color" content="#0B0F17">
 
@@ -371,7 +372,7 @@ ${renderJsonLd(page)}
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/styles.css?v=${ASSET_VER}">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -380,7 +381,7 @@ ${renderJsonLd(page)}
     <div class="wrap">
       <nav class="nav" aria-label="Primary">
         <a href="/" class="nav-logo" aria-label="SubX Player home">
-          <img src="/assets/logo.svg" alt="" class="logo-mark" width="34" height="34">
+          <img src="/assets/logo.svg?v=${ASSET_VER}" alt="" class="logo-mark" width="34" height="34">
           <span class="nav-wordmark-text">SubX <span>Player</span></span>
         </a>
         <ul class="nav-links">
@@ -513,7 +514,7 @@ ${renderJsonLd(page)}
       <div class="footer-grid">
         <div>
           <a href="/" class="nav-logo" aria-label="SubX Player home">
-            <img src="/assets/logo.svg" alt="" class="logo-mark" width="30" height="30">
+            <img src="/assets/logo.svg?v=${ASSET_VER}" alt="" class="logo-mark" width="30" height="30">
             <span class="nav-wordmark-text">SubX <span>Player</span></span>
           </a>
           <p class="footer-blurb">100% ad-free all-format mobile video player built for language learners and foreign-media viewers.</p>
@@ -552,7 +553,7 @@ ${renderJsonLd(page)}
     </div>
   </footer>
 
-  <script src="/assets/site.js" defer></script>
+  <script src="/assets/site.js?v=${ASSET_VER}" defer></script>
 </body>
 </html>
 `;
