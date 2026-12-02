@@ -566,6 +566,11 @@ a:hover {
   gap: 0.85rem;
 }
 
+/* Keep store badges below the sticky nav on #download jumps */
+#download {
+  scroll-margin-top: calc(var(--header-h) + 1.75rem);
+}
+
 /* Official Store Badges — Clean, Unwrapped Chrome */
 .store-badges {
   display: flex;
