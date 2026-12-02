@@ -270,7 +270,10 @@ a:hover {
 .logo-mark {
   width: 34px;
   height: 34px;
-  border-radius: 9px;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 1px rgba(75, 163, 255, 0.45),
+    0 0 12px rgba(75, 163, 255, 0.35);
 }
 
 .nav-wordmark-text {
