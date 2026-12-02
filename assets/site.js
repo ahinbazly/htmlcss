@@ -17,14 +17,15 @@
   }
 
   /* 2. Progressive-Enhancement Scroll Reveal
-     Hidden state is CSS-only after data-motion="ready". IntersectionObserver
-     reveals once. macOS Reduce Motion is ignored here so the rise still plays,
-     matching Infuse/AOS; content stays visible if this script never runs. */
+     Hidden state is CSS-only after data-motion="ready". Honors prefers-reduced-motion
+     so content renders immediately with zero motion when requested. */
+  var prefersReducedMotion =
+    window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var revealNodes = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
 
-  if (revealNodes.length && 'IntersectionObserver' in window) {
-    var REVEAL_OFFSET_PX = 120;
-    var STAGGER_STEP_MS = 60;
+  if (revealNodes.length && 'IntersectionObserver' in window && !prefersReducedMotion) {
+    var REVEAL_OFFSET_PX = 80;
+    var STAGGER_STEP_MS = 50;
 
     var groups = document.querySelectorAll('.reveal-stagger');
     groups.forEach(function (group) {
@@ -246,7 +247,9 @@
 
       stage.setAttribute('data-mode', mode);
       modeBtns.forEach(function (btn) {
-        btn.setAttribute('aria-pressed', String(btn.getAttribute('data-demo-state') === mode));
+        var active = btn.getAttribute('data-demo-state') === mode;
+        btn.setAttribute('aria-selected', String(active));
+        btn.setAttribute('tabindex', active ? '0' : '-1');
       });
 
       cueRows.forEach(function (row, idx) {
@@ -258,30 +261,37 @@
 
       if (mode === 'seek') {
         setPlayhead(cue.pos, cue.time);
-        if (scrubberBadge) scrubberBadge.textContent = 'Tap-to-Seek · Free';
+        if (scrubberBadge) scrubberBadge.textContent = 'Tap-to-seek · Free';
         if (exportCard) exportCard.hidden = true;
         if (statusText) statusText.textContent = 'Jumped straight to ' + cue.time + ' by tapping the line';
         if (statusTag) statusTag.textContent = 'Free';
       } else if (mode === 'repeat') {
         setPlayhead(50, '05:52');
-        if (scrubberBadge) scrubberBadge.textContent = 'A–B Loop · Auto-Pause ON';
+        if (scrubberBadge) scrubberBadge.textContent = 'A–B loop · Auto-pause on';
         if (exportCard) exportCard.hidden = true;
         if (statusText) statusText.textContent = 'Looping 05:52 → 05:58 with pause after each line for shadowing';
         if (statusTag) statusTag.textContent = 'SubX+';
       } else if (mode === 'export') {
         setPlayhead(cue.pos, cue.time);
-        if (scrubberBadge) scrubberBadge.textContent = 'Audio Clip Ready · 1.4s';
+        if (scrubberBadge) scrubberBadge.textContent = 'Audio clip ready · 1.4s';
         if (exportTarget) exportTarget.textContent = cue.target;
         if (exportNative) exportNative.textContent = cue.native;
         if (exportCard) exportCard.hidden = false;
-        if (statusText) statusText.textContent = 'Bilingual line + trimmed audio ready for spaced repetition';
+        if (statusText) statusText.textContent = 'Bilingual line and trimmed audio ready for spaced repetition';
         if (statusTag) statusTag.textContent = 'AnkiDroid · Share Sheet';
       }
     };
 
-    modeBtns.forEach(function (btn) {
+    modeBtns.forEach(function (btn, idx) {
       btn.addEventListener('click', function () {
         applyStage(btn.getAttribute('data-demo-state'));
+      });
+      btn.addEventListener('keydown', function (e) {
+        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+        e.preventDefault();
+        var nextIdx = e.key === 'ArrowRight' ? (idx + 1) % modeBtns.length : (idx - 1 + modeBtns.length) % modeBtns.length;
+        modeBtns[nextIdx].focus();
+        applyStage(modeBtns[nextIdx].getAttribute('data-demo-state'));
       });
     });
 
