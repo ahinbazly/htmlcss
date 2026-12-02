@@ -50,7 +50,8 @@
   --shadow-cinema: 0 32px 80px -24px rgba(0, 0, 0, 0.88);
   --shadow-card: 0 20px 50px -26px rgba(0, 0, 0, 0.72);
   --ease: 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
-  --ease-reveal: 600ms cubic-bezier(0.16, 1, 0.3, 1);
+  --reveal-distance: 100px;
+  --ease-reveal: 800ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 *, *::before, *::after {
@@ -74,7 +75,7 @@ body {
   line-height: 1.65;
   color: var(--text-primary);
   background: var(--bg-canvas);
-  overflow-x: hidden;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -2382,29 +2383,19 @@ a:hover {
    ========================================================================== */
 html[data-motion="ready"] .reveal {
   opacity: 0;
-  transform: translateY(20px);
+  transform: translate3d(0, var(--reveal-distance), 0);
+}
+
+html[data-motion="ready"] .reveal.is-visible {
+  opacity: 1;
+  transform: none;
   transition:
     opacity var(--ease-reveal) var(--reveal-delay, 0ms),
     transform var(--ease-reveal) var(--reveal-delay, 0ms);
 }
 
-html[data-motion="ready"] .reveal.is-visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-  }
-
-  html[data-motion="ready"] .reveal {
-    opacity: 1 !important;
-    transform: none !important;
-  }
-
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
   }
 }

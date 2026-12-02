@@ -16,44 +16,59 @@
     window.addEventListener('scroll', syncHeader, { passive: true });
   }
 
-  /* 2. Progressive-Enhancement Scroll Reveal (Strict Reduced-Motion Respect) */
-  var prefersMotion =
-    window.matchMedia &&
-    window.matchMedia('(prefers-reduced-motion: no-preference)').matches;
+  /* 2. Progressive-Enhancement Scroll Reveal
+     Hidden state is CSS-only after data-motion="ready". IntersectionObserver
+     reveals once. macOS Reduce Motion is ignored here so the rise still plays,
+     matching Infuse/AOS; content stays visible if this script never runs. */
   var revealNodes = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
 
-  if (prefersMotion && revealNodes.length && 'IntersectionObserver' in window) {
-    // Apply at most 4 staggered delays (70ms step) inside .reveal-stagger groups
+  if (revealNodes.length && 'IntersectionObserver' in window) {
+    var REVEAL_OFFSET_PX = 120;
+    var STAGGER_STEP_MS = 60;
+
     var groups = document.querySelectorAll('.reveal-stagger');
     groups.forEach(function (group) {
-      var children = Array.prototype.slice.call(group.querySelectorAll(':scope > .reveal'));
+      var children = Array.prototype.slice.call(group.querySelectorAll('.reveal'));
       children.forEach(function (el, idx) {
         var step = Math.min(idx, 3);
-        el.style.setProperty('--reveal-delay', step * 70 + 'ms');
+        el.style.setProperty('--reveal-delay', step * STAGGER_STEP_MS + 'ms');
       });
     });
 
-    docEl.setAttribute('data-motion', 'ready');
+    var pendingReveal = [];
+    var motionPrimed = false;
+
+    var revealNow = function (node) {
+      node.classList.add('is-visible');
+    };
 
     var revealObserver = new IntersectionObserver(
       function (entries, observer) {
         entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
-            observer.unobserve(entry.target);
+          if (!entry.isIntersecting) return;
+          observer.unobserve(entry.target);
+          if (!motionPrimed) {
+            pendingReveal.push(entry.target);
+          } else {
+            revealNow(entry.target);
           }
         });
       },
-      { rootMargin: '0px 0px -2% 0px', threshold: 0.01 }
+      { rootMargin: '0px 0px -' + REVEAL_OFFSET_PX + 'px 0px', threshold: 0 }
     );
 
+    docEl.setAttribute('data-motion', 'ready');
+
     revealNodes.forEach(function (node) {
-      var rect = node.getBoundingClientRect();
-      if (rect.top < window.innerHeight * 0.92) {
-        node.classList.add('is-visible');
-      } else {
-        revealObserver.observe(node);
-      }
+      revealObserver.observe(node);
+    });
+
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () {
+        motionPrimed = true;
+        pendingReveal.forEach(revealNow);
+        pendingReveal.length = 0;
+      });
     });
   }
 
