@@ -13,7 +13,7 @@ export const PAGES = [
     breadcrumbName: 'AI Subtitle Generator',
     title: 'Offline AI Subtitle Generator Video Player: SubX Player',
     description:
-      'Generate subtitles offline on iOS & Android with on-device Whisper, Moonshine, Canary 180M Flash & SenseVoice AI. 100% ad-free, zero video uploads.',
+      'Generate clean captions offline on iOS & Android with on-device Whisper, Moonshine, Canary & SenseVoice AI—built for dual subtitles & shadowing.',
     eyebrow: 'On-Device AI Transcription · iOS & Android',
     h1: 'Generate Video Subtitles Offline, Right on Your Device',
     answerFirst:
@@ -54,7 +54,7 @@ export const PAGES = [
       },
       {
         title: 'Native Language-Learning Layer Built In',
-        body: 'Generated text captions immediately work with stacked dual subtitles, free tap-to-seek, Reading Mode, free SubX Clips, plus SubX+ Subtitle A–B Repeat and AnkiDroid / iOS Share Sheet export.'
+        body: 'Generated text captions immediately work with stacked dual subtitles, free tap-to-seek, Reading Mode, free SubX Clips, plus SubX+ Subtitle-Based Navigation (Auto Pause, Auto Repeat, and Auto Skip), Subtitle A–B Repeat, and AnkiDroid / iOS Share Sheet export.'
       }
     ],
     parityNote: {
@@ -92,27 +92,27 @@ export const PAGES = [
     kind: 'feature',
     sectionName: 'Features',
     breadcrumbName: 'Dual Subtitle Player',
-    title: 'Dual Subtitles Video Player for iOS & Android: SubX',
+    title: 'Dual Subtitles Video Player for Language Learners: SubX',
     description:
-      'Watch movies, anime & streams with stacked dual subtitles on iOS & Android. 100% ad-free libmpv player with 60+ free offline & 130+ online translation.',
-    eyebrow: 'Stacked Dual Subtitles · iOS & Android',
-    h1: 'The Dual Subtitles Video Player Built for Foreign Media & Immersion',
+      'Watch movies, anime & podcasts with dual subtitles on iOS & Android. 100% ad-free libmpv player with 60+ offline & 130+ online translation.',
+    eyebrow: 'Dual Subtitles · iOS & Android',
+    h1: 'The Dual Subtitles Video Player Built for Language Learners',
     answerFirst:
-      'SubX Player is a 100% ad-free mobile video player built on libmpv that stacks your target-language subtitles directly above your native translation. Pair any two text tracks, or translate inside the app across 60+ free offline languages or 130+ SubX+ online languages.',
+      'SubX Player is the 100% ad-free everyday video player built on libmpv that displays your target-language subtitles alongside your native translation—stacked together or positioned top-and-bottom. Pair any two text tracks, or translate inside the app across 60+ free offline languages or 130+ SubX+ online languages (subtitle text only; videos stay on your phone).',
     heroVisual: {
-      base: 'hero-mockup',
+      base: 'scene-01',
       frame: 'cinema-frame',
       width: 1600,
-      height: 1067,
-      alt: 'SubX Player dark cinema player showing Tokyo_Rain_EP04.mkv with stacked Japanese and English dual subtitles'
+      height: 1073,
+      alt: 'SubX Player playing Dragon_Watch_S02E06.mkv, a fantasy watchtower and dragon scene with stacked English and Korean dual subtitles'
     },
-    highlightsHeading: 'Why Foreign-Media Viewers Choose SubX Dual Subtitles',
+    highlightsHeading: 'Why Language Learners Choose SubX Dual Subtitles',
     highlightsSub:
       'Follow fast dialogue without pausing every ten seconds, while keeping full-featured, all-format mobile video playback.',
     cards: [
       {
-        title: 'Clean Stacked Dual-Language Display',
-        body: 'Render target-language text captions directly above your native translation with independent font size, color, spacing, and background styling.'
+        title: 'Stacked or Top-and-Bottom Positioning',
+        body: 'Display dual subtitles simultaneously—choose stacked positioning so both lines sit together for effortless reading, or top-and-bottom positioning to separate your target language from the translation, with independent font size, color, spacing, and background styling.'
       },
       {
         title: 'Offline (60+ Free) & Online (130+ SubX+) Translation',
@@ -128,7 +128,7 @@ export const PAGES = [
       },
       {
         title: 'Chromecast with Dual Subtitles',
-        body: 'Cast your local files or streams via Chromecast to the TV while keeping stacked dual subtitles visible for comfortable living-room watching.'
+        body: 'Cast your local files or streams via Chromecast to the TV while keeping dual subtitles visible for comfortable living-room watching.'
       },
       {
         title: 'Reading Mode & Free Line-Seek',
@@ -142,7 +142,7 @@ export const PAGES = [
     faqs: [
       {
         q: 'How do dual subtitles work in SubX Player?',
-        a: 'Load two text subtitle tracks, or load one track and translate it inside SubX (60+ languages offline free, 130+ languages online with SubX+), to display both languages stacked simultaneously on screen.'
+        a: 'Load two text subtitle tracks, or load one track and translate it inside SubX (60+ languages offline free, or 130+ languages online with SubX+ where only subtitle text is sent and video files stay on your phone), to display both languages stacked simultaneously on screen.'
       },
       {
         q: 'Is dual-subtitle playback free in SubX Player?',
@@ -172,17 +172,17 @@ export const PAGES = [
     breadcrumbName: 'Language Reactor Mobile Alternative',
     title: 'Language Reactor Alternative for iPhone & Android: SubX',
     description:
-      'Looking for a Language Reactor alternative on iOS or Android? SubX Player brings dual subtitles, on-device AI captions, shadowing & Anki to mobile.',
+      'Looking for a Language Reactor alternative on iOS or Android? SubX Player brings dual subtitles, offline AI, subtitle-based navigation & Anki to mobile.',
     eyebrow: 'Mobile Immersion Comparison · iOS & Android',
     h1: 'The Native Mobile Alternative to Language Reactor for iOS & Android',
     answerFirst:
       'Language Reactor is built around desktop Chrome extensions, leaving phone and tablet learners tied to laptops. SubX Player brings 100% ad-free stacked dual subtitles, on-device AI captions, shadowing, and Anki export natively to iOS and Android for your own local files, streams, and YouTube Practice.',
     heroVisual: {
-      base: 'hero-mockup',
+      base: 'scene-02',
       frame: 'cinema-frame',
       width: 1600,
-      height: 1067,
-      alt: 'SubX Player playing Tokyo_Rain_EP04.mkv natively on mobile with stacked Japanese and English dual subtitles'
+      height: 893,
+      alt: 'SubX Player playing Rainy_Booth_S01E04.mkv, three friends in a rainy café booth with stacked English and Chinese dual subtitles'
     },
     compareHeading: 'SubX Player vs. Language Reactor at a Glance',
     compareSub:
@@ -194,7 +194,7 @@ export const PAGES = [
       ['Ads & Pricing Model', '100% Ad-Free Forever · One-time lifetime SubX+ purchase · No account', 'Account sign-in & recurring subscription for Pro'],
       ['Stacked Dual Subtitles & Translation', '60+ offline free (on-device); 130+ online with SubX+ (text only sent)', 'Supported online via browser'],
       ['On-Device AI Subtitle Generation', 'Models download once, then run locally via sherpa-onnx (zero video uploads)', 'Cloud/web-dependent subtitles'],
-      ['Line-Seek, Shadowing & YouTube Practice', 'Free tap-to-seek & Reading Mode; SubX+ A–B repeat & auto-pause; separate YouTube Practice tab (online)', 'Auto-pause & line repeat in browser'],
+      ['Line-Seek, Shadowing & YouTube Practice', 'Free tap-to-seek & Reading Mode; SubX+ Subtitle-Based Navigation (Auto Pause, Auto Repeat, Auto Skip) & A–B Repeat; separate YouTube Practice tab (online)', 'Auto-pause & line repeat in browser'],
       ['Anki / Flashcard Export', 'AnkiDroid + audio (Android, SubX+) / Share Sheet (iOS, SubX+)', 'CSV / Anki export via desktop browser']
     ],
     parityNote: {
@@ -204,7 +204,7 @@ export const PAGES = [
     faqs: [
       {
         q: 'Is there a Language Reactor app for iPhone or Android?',
-        a: 'Language Reactor is primarily a desktop browser extension rather than a native mobile video player. SubX Player fills that gap on iOS and Android with stacked dual subtitles, on-device AI transcription, free tap-to-seek and Reading Mode, plus SubX+ Subtitle A–B Repeat, auto-pause shadowing, and AnkiDroid / iOS Share Sheet export.'
+        a: 'Language Reactor is primarily a desktop browser extension rather than a native mobile video player. SubX Player fills that gap on iOS and Android with stacked dual subtitles, on-device AI transcription, free tap-to-seek and Reading Mode, plus SubX+ Subtitle-Based Navigation (Auto Pause, Auto Repeat, and Auto Skip), Subtitle A–B Repeat, and AnkiDroid / iOS Share Sheet export.'
       },
       {
         q: 'Can I watch my own downloaded movies and anime offline in SubX?',
@@ -240,11 +240,11 @@ export const PAGES = [
     answerFirst:
       'SubX Player distills the classic playback strengths viewers loved in MX Player (all-format libmpv decoding, swipe gestures, Android folder browsing and PiP, 10-band EQ, and zero ads) and builds stacked dual subtitles, on-device AI captions, and language-learning controls directly on top.',
     heroVisual: {
-      base: 'flywheel-01',
+      base: 'scene-05',
       frame: 'cinema-frame',
-      width: 1200,
-      height: 800,
-      alt: 'SubX Player playing Seoul_Market_E04.mkv ad-free with stacked Korean and English dual subtitles'
+      width: 1600,
+      height: 1073,
+      alt: 'SubX Player playing Fjord_Crossing_S01E02.mkv ad-free, a Viking longship in a misty fjord with stacked Norwegian and English dual subtitles'
     },
     compareHeading: 'Built for Foreign-Media Viewers Who Refuse Playback Compromises',
     compareSub:
@@ -252,11 +252,11 @@ export const PAGES = [
     compareColumns: ['Capability', 'SubX Player', 'Typical Ad-Supported Mobile Players'],
     compareRows: [
       ['Ads on Free Tier', '100% Ad-Free Forever (zero banners or popups)', 'Frequent banner, pause, and interstitial ads'],
-      ['All-Format Playback Engine', 'libmpv (LGPL): MKV, MP4, AVI, MOV, WebM, TS, FLAC, AC3, PGS, DVB', 'Varies; often requires manual custom codec packs'],
+      ['All-Format Playback Engine', 'libmpv (LGPL) all-format video, audio & bitmap subtitle playback (full format list on homepage Specs)', 'Varies; often requires manual custom codec packs'],
       ['Everyday Playback Craft', 'Android folder browsing & PiP, iOS imported library, gestures, 10-band EQ, Fit/Fill/Stretch/16:9/1:1, Chromecast', 'Basic playback cluttered by streaming feeds'],
-      ['Stacked Dual Subtitles', 'Native dual text subtitles + 60+ free offline / 130+ SubX+ online translation', 'Single subtitle track only'],
+      ['Stacked Dual Subtitles', 'Native dual text subtitles + 60+ free offline / 130+ SubX+ online translation (subtitle text only; videos never uploaded)', 'Single subtitle track only'],
       ['On-Device AI Subtitle Generation', 'Models download once, run locally via sherpa-onnx (zero video uploads)', 'Not built in (manual online subtitle search only)'],
-      ['Foreign-Media Study Workflow', 'Free tap-to-seek, Reading Mode & SubX Clip; SubX+ A–B Repeat, auto-pause & AnkiDroid / iOS Share Sheet', 'Not designed for active language study'],
+      ['Foreign-Media Study Workflow', 'Free tap-to-seek, Reading Mode & SubX Clip; SubX+ Subtitle-Based Navigation (Auto Pause, Auto Repeat, Auto Skip), A–B Repeat & AnkiDroid / iOS Share Sheet', 'Not designed for active language study'],
       ['Pricing Model', '100% Ad-Free Free Forever · One-time lifetime SubX+ purchase', 'Ad-supported with recurring ad-removal plans']
     ],
     parityNote: {
@@ -296,11 +296,11 @@ export const PAGES = [
     breadcrumbName: 'Pricing',
     title: 'SubX Player Pricing: 100% Ad-Free Forever vs. SubX+',
     description:
-      'SubX Player Free Forever is 100% ad-free with all-format playback, dual subtitles & free on-device AI. SubX+ is a one-time lifetime purchase.',
+      'Free Forever is 100% ad-free with libmpv playback & dual subtitles. One-time SubX+ unlocks language-specific AI, 130+ online translation & auto-pause.',
     eyebrow: 'Transparent Pricing · One-Time Lifetime Upgrade',
     h1: '100% Ad-Free Forever. One-Time Lifetime SubX+ for Pro AI & Study Tools.',
     answerFirst:
-      'SubX Player is 100% ad-free on the Free Forever tier with full libmpv playback, dual subtitles, 60+ offline translation languages, free on-device AI models, tap-to-seek, Reading Mode, and SubX Clips. SubX+ is a one-time lifetime purchase unlocking language-specific AI models, 130+ online translation, A–B repeat, shadowing, and Anki export.',
+      'SubX Player is 100% ad-free on the Free Forever tier with full libmpv playback, dual subtitles, 60+ offline translation languages, free on-device AI models, tap-to-seek, Reading Mode, and SubX Clips. SubX+ is a one-time lifetime purchase unlocking language-specific AI models, 130+ online translation (subtitle text only; videos stay local), Subtitle-Based Navigation (Auto Pause, Auto Repeat, and Auto Skip), A–B Repeat, and Anki export.',
     compareHeading: 'Free Forever vs. SubX+ Full Breakdown',
     compareSub:
       'SubX+ is a one-time lifetime purchase. Exact price is shown in the App Store and Google Play and varies by region.',
@@ -314,7 +314,7 @@ export const PAGES = [
       ['10-Band Per-Video EQ, Reading Mode, Chromecast & Android PiP', 'Included', 'Included'],
       ['Tap-to-Seek Subtitle Lines + SubX Clip (Burned-In Text)', 'Included (prev/next/repeat preview)', 'Double-tap & Android volume seek + clip styling'],
       ['One-Click Generate & Translate', '-', 'Included'],
-      ['Subtitle A–B Repeat, Auto-Pause, Auto-Repeat & Bilingual Audio', '-', 'Included'],
+      ['Subtitle-Based Navigation (Auto Pause, Auto Repeat, Auto Skip), A–B Repeat & Bilingual Audio', '-', 'Included'],
       ['Timing & Wording Edits + Export (SRT, VTT, TXT, PDF)', '-', 'Included'],
       ['AnkiDroid Export with Audio (Android) / Share Sheet Text & Audio (iOS)', '-', 'Included']
     ],
@@ -377,12 +377,12 @@ export const PAGES = [
       {
         num: 'Step 1',
         title: 'Open Your Own Movie, Anime Episode, or Podcast',
-        body: 'Browse device folders on Android or open from your imported library on iOS (MKV, MP4, AVI, MOV, FLAC, etc.). Note that Anki export applies to text subtitle tracks. Bitmap tracks (Blu-ray PGS, DVD, DVB) display on screen but cannot be listed as text, and the separate YouTube Practice tab is not part of Anki export.'
+        body: 'Browse device folders on Android or open from your imported library on iOS—any local video or audio file supported by libmpv works offline. Note that Anki export applies to text subtitle tracks. Bitmap tracks (Blu-ray PGS, DVD, DVB) display on screen but cannot be listed as text, and the separate YouTube Practice tab is not part of Anki export.'
       },
       {
         num: 'Step 2',
         title: 'Enable Stacked Dual Subtitles (or Generate Missing Captions On-Device)',
-        body: 'Turn on your target-language text subtitle track above your native translation (60+ free offline languages, or 130+ online languages with SubX+). If subtitles are missing, download a local speech model once and generate captions on-device.'
+        body: 'Turn on your target-language text subtitle track above your native translation (60+ free offline languages, or 130+ online languages with SubX+ where only subtitle text is sent and videos stay on your device). If subtitles are missing, download a free or SubX+ language-specific speech model once and generate cleaner captions on-device.'
       },
       {
         num: 'Step 3',
@@ -435,19 +435,19 @@ export const PAGES = [
     kind: 'guide',
     sectionName: 'Guides',
     breadcrumbName: 'Shadowing Practice Guide',
-    title: 'Shadowing Practice with Movies & Audio on Mobile: SubX',
+    title: 'Shadowing & Auto-Pause Video Player on Mobile: SubX',
     description:
-      'Practice shadowing on iOS & Android with SubX Player: free tap-to-seek and Reading Mode, plus SubX+ Subtitle A–B Repeat and auto-pause shadowing.',
+      'Practice active listening & shadowing on iOS & Android with SubX Player: free Reading Mode, plus SubX+ Subtitle-Based Navigation & A–B Repeat.',
     eyebrow: 'Active Listening Guide · iOS & Android',
     h1: 'How to Practice Shadowing with Movies, Anime & Podcasts on Mobile',
     answerFirst:
-      'Shadowing (repeating native speech aloud line by line) builds pronunciation, rhythm, and listening speed fast. SubX Player includes free tap-to-seek and full-screen Reading Mode, plus one-time SubX+ Subtitle A–B Repeat, auto-pause, auto-repeat, and Android volume-button seek.',
+      'Shadowing (repeating native speech aloud line by line) builds pronunciation, rhythm, and listening speed fast. SubX Player includes free tap-to-seek and full-screen Reading Mode, plus one-time SubX+ Subtitle-Based Navigation (Auto Pause, Auto Repeat, and Auto Skip), Subtitle A–B Repeat, and Android volume-button seek.',
     heroVisual: {
-      base: 'hero-mockup',
+      base: 'scene-04',
       frame: 'cinema-frame',
       width: 1600,
-      height: 1067,
-      alt: 'SubX Player displaying stacked Japanese and English subtitles on Tokyo_Rain_EP04.mkv for mobile shadowing'
+      height: 893,
+      alt: 'SubX Player playing Corner_Table_E05.mkv, two men talking at a dusk café table with stacked English and German dual subtitles for mobile shadowing'
     },
     guideHeading: '4-Step Mobile Shadowing Routine in SubX Player',
     guideSub:
@@ -460,8 +460,8 @@ export const PAGES = [
       },
       {
         num: 'Step 2',
-        title: 'Jump to Any Line Free & Enable Auto-Pause (SubX+)',
-        body: 'Tap any text subtitle line to seek for free and try the free preview of previous, next, and repeat. With SubX+, turn on auto-pause and auto-repeat so playback pauses automatically after every line while you repeat aloud.'
+        title: 'Jump to Any Line Free & Turn On Subtitle-Based Navigation (SubX+)',
+        body: 'Tap any text subtitle line to seek for free and try the free preview of previous, next, and repeat. With SubX+, pair clean on-device AI captions with Subtitle-Based Navigation (Auto Pause, Auto Repeat, and Auto Skip) so playback pauses, repeats, or skips automatically for hands-free shadowing.'
       },
       {
         num: 'Step 3',
@@ -475,8 +475,8 @@ export const PAGES = [
       }
     ],
     parityNote: {
-      android: 'Reading Mode and tap-to-seek are free on Android 10.0+; SubX+ adds Subtitle A–B Repeat, auto-pause, auto-repeat, double-tap seek, and Android volume-button seek.',
-      ios: 'Reading Mode (with device rotation), tap-to-seek, and 10-band per-video EQ are free on iOS/iPadOS 15.5+; SubX+ adds Subtitle A–B Repeat, auto-pause, auto-repeat, and double-tap seek.'
+      android: 'Reading Mode and tap-to-seek are free on Android 10.0+; SubX+ adds Subtitle-Based Navigation (Auto Pause, Auto Repeat, Auto Skip), Subtitle A–B Repeat, double-tap seek, and Android volume-button seek.',
+      ios: 'Reading Mode (with device rotation), tap-to-seek, and 10-band per-video EQ are free on iOS/iPadOS 15.5+; SubX+ adds Subtitle-Based Navigation (Auto Pause, Auto Repeat, Auto Skip), Subtitle A–B Repeat, and double-tap seek.'
     },
     faqs: [
       {
@@ -489,7 +489,7 @@ export const PAGES = [
       },
       {
         q: 'Can I shadow podcasts and audiobooks that don’t have subtitles?',
-        a: 'Yes. Open your MP3, FLAC, WAV, or OGG audio file in SubX, download a local speech model once, and generate missing captions on-device.'
+        a: 'Yes. Open your local audio file in SubX, download a local speech model once, and generate missing captions on-device.'
       },
       {
         q: 'Can I keep shadowing lines for later review?',
@@ -515,13 +515,13 @@ export const PAGES = [
     eyebrow: 'Direct URL & M3U8 Streaming · iOS & Android',
     h1: 'Play Online Video URLs & M3U8 Streams with Dual & AI Subtitles',
     answerFirst:
-      'SubX Player plays direct video URLs and M3U/M3U8 playlists on iOS and Android (internet connection required) using its 100% ad-free libmpv engine. Attach stacked dual text subtitles, translate across 60+ free offline or 130+ SubX+ online languages, or generate missing captions on-device.',
+      'SubX Player plays direct video URLs and M3U/M3U8 playlists on iOS and Android (internet connection required) using its 100% ad-free libmpv engine. Attach stacked dual text subtitles, translate across 60+ free offline or 130+ SubX+ online languages (subtitle text only; streams and files are never uploaded), or generate missing captions on-device.',
     heroVisual: {
-      base: 'flywheel-01',
+      base: 'scene-03',
       frame: 'cinema-frame',
-      width: 1200,
-      height: 800,
-      alt: 'SubX Player displaying stacked Korean and English dual subtitles on a mobile stream'
+      width: 1600,
+      height: 1073,
+      alt: 'SubX Player playing Bamboo_Mist_E03.mkv, a samurai on a lantern-lit misty bamboo bridge with stacked Japanese and English dual subtitles'
     },
     highlightsHeading: 'Built for Network Streams Without Losing Subtitle Intelligence',
     highlightsSub:
@@ -533,7 +533,7 @@ export const PAGES = [
       },
       {
         title: 'Stacked Dual Subtitles & Offline/Online Translation',
-        body: 'Attach local SRT, ASS/SSA, VTT, or LRC text subtitles to any stream and translate across 60+ free offline languages on-device or 130+ online languages with SubX+.'
+        body: 'Attach local text subtitles to any stream and translate across 60+ free offline languages on-device or 130+ online languages with SubX+ (subtitle text only; streams and files are never uploaded).'
       },
       {
         title: 'On-Device AI for Missing Captions',
@@ -559,7 +559,7 @@ export const PAGES = [
     faqs: [
       {
         q: 'Can SubX Player play online video URLs with external subtitles?',
-        a: 'Yes. Paste a direct video URL or open an M3U/M3U8 stream in SubX Player (requires an internet connection), then load external SRT, ASS/SSA, VTT, or LRC text subtitles, or display stacked dual subtitles with 60+ free offline or 130+ SubX+ online translation.'
+        a: 'Yes. Paste a direct video URL or open an M3U/M3U8 stream in SubX Player (requires an internet connection), then load external SRT, ASS/SSA, VTT, or LRC text subtitles, or display stacked dual subtitles with 60+ free offline or 130+ SubX+ online translation (subtitle text only; streams and files are never uploaded).'
       },
       {
         q: 'Does URL streaming work on both Android and iOS?',

@@ -10,7 +10,7 @@ const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..')
 const SITE_URL = 'https://www.subx.app';
 const APP_STORE = 'https://apps.apple.com/us/app/subx-player-dual-subtitles/id6747609766';
 const PLAY_STORE = 'https://play.google.com/store/apps/details?id=com.androyal.subxplayer';
-const BUILD_DATE = '2026-12-02';
+const BUILD_DATE = '2026-12-06';
 const ASSET_VER = '20261202i';
 
 function readInlineSvg(relPath, ariaLabel) {
@@ -108,14 +108,12 @@ function renderPricingMain(page) {
                 <h3>Free Forever</h3>
                 <span class="meta-tag meta-tag--free">100% ad-free</span>
               </div>
-              <p class="offer-tagline">No ads. No account. Everything you need to watch and start learning.</p>
+              <p class="offer-tagline">No account required. Everything you need to watch and start learning.</p>
               <ul class="offer-list">
-                <li>All-format libmpv playback, local libraries &amp; online URL / M3U8 streams</li>
-                <li>Stacked dual text subtitles + Blu-ray PGS &amp; DVD/DVB display</li>
-                <li>60+ offline translation languages on-device (incl. Hindi-to-Hinglish)</li>
-                <li>Free on-device AI models: Whisper Base, Moonshine Tiny (EN) &amp; Arabic Conformer</li>
-                <li>Tap-to-seek subtitle lines, Reading Mode &amp; SubX Clips (burned-in text)</li>
-                <li>10-band per-video EQ, Chromecast with dual subtitles &amp; Android PiP</li>
+                <li>Everyday libmpv playback for local files, streams, Chromecast &amp; Android PiP</li>
+                <li>Stacked dual subtitles + 60+ offline translation languages (incl. Hindi-to-Hinglish)</li>
+                <li>Free on-device AI models (Whisper Base, Moonshine Tiny EN &amp; Arabic Conformer)</li>
+                <li>Tap-to-seek lines, Reading Mode, SubX Clips &amp; 10-band per-video EQ</li>
               </ul>
               <div class="offer-actions">
                 <a href="#download" class="btn btn-primary">Download free</a>
@@ -127,14 +125,12 @@ function renderPricingMain(page) {
                 <h3>SubX+</h3>
                 <span class="meta-tag meta-tag--plus">One-time lifetime</span>
               </div>
-              <p class="offer-tagline">Unlock language-specific AI models and full active-study tools in one purchase.</p>
+              <p class="offer-tagline">Unlock language-specific AI, online translation, and Subtitle-Based Navigation once.</p>
               <ul class="offer-list">
-                <li>Everything in Free Forever, still 100% ad-free</li>
-                <li>Language-specific on-device AI models (KO, JA, ES, EN, DE, FR, RU, TR, ZH, YUE, EU, HI)</li>
-                <li>130+ online translation languages &amp; One-Click Generate + Translate</li>
-                <li>Subtitle A–B Repeat, auto-pause shadowing, auto-repeat &amp; bilingual audio</li>
-                <li>AnkiDroid export with audio (Android) &amp; Share Sheet text + audio (iOS)</li>
-                <li>Timing &amp; wording edits, clip subtitle styling &amp; SRT / VTT / TXT / PDF export</li>
+                <li>Language-specific on-device AI models for cleaner Japanese, Korean, Spanish, European &amp; more</li>
+                <li>130+ online translation languages (subtitle text only; videos stay local) &amp; One-Click Generate + Translate</li>
+                <li>Subtitle-Based Navigation (Auto Pause, Auto Repeat &amp; Auto Skip), A–B Repeat &amp; bilingual audio</li>
+                <li>AnkiDroid export (Android), Share Sheet text + audio (iOS), subtitle edits &amp; SRT / VTT / TXT / PDF export</li>
               </ul>
               <div class="offer-actions">
                 <a href="${APP_STORE}" target="_blank" rel="noopener noreferrer" class="btn btn-plus">Get on App Store</a>
@@ -473,7 +469,7 @@ ${renderJsonLd(page)}
       <div class="wrap">
         <div class="cta-band reveal">
           <h2 id="cta-heading">Watch anything. Understand every line.</h2>
-          <p>100% ad-free on iOS and Android. Private on-device AI captions and dual subtitles.</p>
+          <p>The 100% ad-free everyday video player for language learners on iOS and Android, with dual subtitles, offline AI translation, and automatic subtitle navigation.</p>
           <div class="store-badges">
             <a class="store-badge" href="${APP_STORE}" target="_blank" rel="noopener noreferrer" aria-label="Download SubX Player on the Apple App Store">
               <img src="/assets/badges/appstore_badge.png" alt="Download on the App Store" width="132" height="44" loading="lazy">
@@ -495,7 +491,7 @@ ${renderJsonLd(page)}
             <img src="/assets/logo.svg?v=20261202" alt="" class="logo-mark" width="30" height="30">
             <span class="nav-wordmark-text">SubX <span>Player</span></span>
           </a>
-          <p class="footer-blurb">100% ad-free all-format mobile video player built for language learners and foreign-media viewers.</p>
+          <p class="footer-blurb">The 100% ad-free everyday video player built for language learners, and anyone who loves foreign media.</p>
         </div>
         <div>
           <p class="footer-col-title">Features</p>

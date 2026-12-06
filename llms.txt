@@ -1,8 +1,8 @@
 # SubX Player
 
-> A 100% ad-free, all-format mobile video player for iOS and Android built specifically for language learners and foreign-media viewers—combining libmpv playback with an intelligent subtitle layer and native language-learning tools.
+> The 100% ad-free everyday video player built for language learners (and foreign-media viewers) on iOS and Android—pairing libmpv playback with stacked dual subtitles, private on-device AI captions, and Subtitle-Based Navigation.
 
-SubX Player is a 100% ad-free mobile video player for iOS and Android built specifically for language learners and foreign-media viewers. Powered by libmpv for all-format playback (Android device folders, iOS imported library, online network streams, Chromecast, 10-band EQ, and custom controls), its core differentiator is an intelligent subtitle layer—combining stacked dual subtitles, on-device AI transcription (models download once, then run locally), and 60+ free offline or 130+ SubX+ online translation—with native language-learning tools (free tap-to-seek, Reading Mode, and SubX Clips plus SubX+ Subtitle A–B Repeat, auto-pause shadowing, bilingual audio, and AnkiDroid / iOS Share Sheet export) built directly on top.
+SubX Player is the 100% ad-free everyday video player for iOS and Android built for language learners (and foreign-media viewers). Powered by libmpv for full-featured local and stream playback (Android device folders, iOS imported library, online network streams, Chromecast, 10-band EQ, and custom controls), its core differentiator is an intelligent subtitle layer—combining stacked dual subtitles, on-device AI transcription (models download once, then run locally), and 60+ free offline or 130+ SubX+ online translation (subtitle text only; video files are never uploaded)—with native language-learning tools (free tap-to-seek, Reading Mode, and SubX Clips plus SubX+ Subtitle-Based Navigation with Auto Pause, Auto Repeat, and Auto Skip, Subtitle A–B Repeat, bilingual audio, and AnkiDroid / iOS Share Sheet export) built directly on top.
 
 - Publisher: Abdulhameed ALHINBAZLY
 - Website: https://www.subx.app/
@@ -39,7 +39,7 @@ SubX Player is a 100% ad-free mobile video player for iOS and Android built spec
 - Language-specific on-device AI speech models (download once, run locally): Moonshine (Korean, Japanese, Spanish), Canary 180M Flash (English, German, French), GigaAM (Russian), Turkish Conformer, SenseVoice (Chinese, Japanese, Korean, Cantonese), Parakeet (European languages), and Indic Conformer (Hindi)
 - One-Click Generate & Translate (transcription on-device, 130+ language translation step online)
 - Online subtitle translation into 130+ languages (subtitle text sent to translation service; video files are never uploaded)
-- Double-tap seek, Android volume-button seek, Subtitle A–B Repeat, auto-pause, and auto-repeat
+- Subtitle-Based Navigation (Auto Pause, Auto Repeat, and Auto Skip), Subtitle A–B Repeat, double-tap seek, and Android volume-button seek
 - Bilingual audio listening (original line followed by spoken translation)
 - SubX Clip subtitle styling
 - Subtitle timing and wording edits, plus export (SRT, VTT, TXT, PDF)

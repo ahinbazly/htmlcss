@@ -267,9 +267,9 @@
         if (statusTag) statusTag.textContent = 'Free';
       } else if (mode === 'repeat') {
         setPlayhead(50, '05:52');
-        if (scrubberBadge) scrubberBadge.textContent = 'A–B loop · Auto-pause on';
+        if (scrubberBadge) scrubberBadge.textContent = 'A–B loop · Subtitle-Based Navigation';
         if (exportCard) exportCard.hidden = true;
-        if (statusText) statusText.textContent = 'Looping 05:52 → 05:58 with pause after each line for shadowing';
+        if (statusText) statusText.textContent = 'Looping 05:52 → 05:58 with Auto Pause, Auto Repeat & Auto Skip for shadowing';
         if (statusTag) statusTag.textContent = 'SubX+';
       } else if (mode === 'export') {
         setPlayhead(cue.pos, cue.time);
