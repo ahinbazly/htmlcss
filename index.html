@@ -102,10 +102,11 @@
       {
         "@type": "VideoObject",
         "@id": "https://www.subx.app/#demo-video",
-        "name": "SubX Player product demonstration",
-        "description": "A demonstration of SubX Player—the 100% ad-free everyday video player for language learners—showing stacked dual subtitles, on-device AI captions, Subtitle-Based Navigation, and native study tools.",
+        "name": "SubX Player — 30-Second Product Demo",
+        "description": "A 30-second demonstration of SubX Player—the 100% ad-free everyday video player for language learners—showing stacked dual subtitles, on-device AI subtitle generation, 130+ language translation with video staying on device, tap-to-seek, and Subtitle-Based Navigation with Auto Pause and Auto Repeat.",
         "thumbnailUrl": "https://www.subx.app/assets/images/video-facade-poster.webp?v=2",
         "uploadDate": "2026-05-02T10:15:01-07:00",
+        "duration": "PT30S",
         "contentUrl": "https://www.youtube.com/watch?v=xOQPLId2sjo",
         "embedUrl": "https://www.youtube.com/embed/xOQPLId2sjo"
       },
@@ -293,8 +294,36 @@
       </div>
     </section>
 
-    <!-- 2. Editorial Chapters: Watch & Understand -->
-    <section id="features" class="section section-alt" aria-label="Core playback and on-device AI">
+    <!-- 2. Cinema Curtain: Lite YouTube Video Facade -->
+    <section id="demo" class="section section-alt section-demo" aria-labelledby="demo-heading">
+      <div class="wrap">
+        <div class="section-head section-head--center reveal">
+          <h2 id="demo-heading">See SubX Player in action</h2>
+          <p class="section-sub">
+            Watch how SubX turns any video into an active language session—with on-device AI subtitles, 130+ language translation, tap-to-seek, and Auto Pause &amp; Auto Repeat.
+          </p>
+        </div>
+
+        <div class="video-facade reveal" id="yt-facade" data-video-id="xOQPLId2sjo" data-asset-slot="video-facade-poster">
+          <button type="button" class="video-facade-btn" id="yt-facade-btn" aria-label="Play 30-second SubX Player product demo video on YouTube">
+            <picture>
+              <source srcset="/assets/images/video-facade-poster.avif?v=2" type="image/avif">
+              <source srcset="/assets/images/video-facade-poster.webp?v=2" type="image/webp">
+              <img src="/assets/images/video-facade-poster.webp?v=2" alt="SubX Player demo preview showing a traveler at a rainy train station with stacked Spanish and English dual subtitles" width="1280" height="720" loading="lazy">
+            </picture>
+            <span class="video-facade-overlay">
+              <span class="play-ring" aria-hidden="true">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+              </span>
+              <span class="video-facade-pill">Watch 30s demo</span>
+            </span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Editorial Chapters: Watch & Understand -->
+    <section id="features" class="section" aria-label="Core playback and on-device AI">
       <div class="wrap">
         <div class="chapters">
           <article class="chapter reveal-stagger">
@@ -349,8 +378,8 @@
       </div>
     </section>
 
-    <!-- 3. Full-Width Interactive Subtitle Practice Workbench -->
-    <section id="practice" class="section" aria-labelledby="practice-heading">
+    <!-- 4. Full-Width Interactive Subtitle Practice Workbench -->
+    <section id="practice" class="section section-alt" aria-labelledby="practice-heading">
       <div class="wrap">
         <div class="workbench-wrap">
           <div class="workbench-intro reveal">
@@ -445,8 +474,8 @@
       </div>
     </section>
 
-    <!-- 4. Editorial Chapter: Remember (Anki & Clips) -->
-    <section class="section section-alt" aria-label="Clips and Anki sentence mining">
+    <!-- 5. Editorial Chapter: Remember (Anki & Clips) -->
+    <section class="section" aria-label="Clips and Anki sentence mining">
       <div class="wrap">
         <article class="chapter chapter--flip reveal-stagger">
           <div class="chapter-copy reveal">
@@ -471,30 +500,6 @@
             </div>
           </div>
         </article>
-      </div>
-    </section>
-
-    <!-- 5. Cinema Curtain: Lite YouTube Video Facade -->
-    <section id="demo" class="section" aria-labelledby="demo-heading">
-      <div class="wrap">
-        <div class="section-head section-head--center reveal">
-          <h2 id="demo-heading">See SubX Player in motion</h2>
-        </div>
-
-        <div class="video-facade reveal" id="yt-facade" data-video-id="xOQPLId2sjo" data-asset-slot="video-facade-poster">
-          <button type="button" class="video-facade-btn" id="yt-facade-btn" aria-label="Play SubX Player product demo video on YouTube">
-            <picture>
-              <source srcset="/assets/images/video-facade-poster.avif?v=2" type="image/avif">
-              <source srcset="/assets/images/video-facade-poster.webp?v=2" type="image/webp">
-              <img src="/assets/images/video-facade-poster.webp?v=2" alt="SubX Player demo preview showing a traveler at a rainy train station with stacked Spanish and English dual subtitles" width="1280" height="720" loading="lazy">
-            </picture>
-            <span class="video-facade-overlay">
-              <span class="play-ring" aria-hidden="true">
-                <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-              </span>
-            </span>
-          </button>
-        </div>
       </div>
     </section>
 

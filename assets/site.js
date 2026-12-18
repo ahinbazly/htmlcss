@@ -187,7 +187,7 @@
       var iframe = document.createElement('iframe');
       iframe.src =
         'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(vid) + '?autoplay=1&rel=0';
-      iframe.title = 'SubX Player product demonstration';
+      iframe.title = 'SubX Player — 30-Second Product Demo';
       iframe.allow =
         'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
       iframe.allowFullscreen = true;
